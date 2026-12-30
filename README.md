@@ -9,7 +9,7 @@ It follows the open Agent Skills format and keeps one canonical `SKILL.md` as
 the source of truth. Platform-specific behavior is handled through lightweight
 adapters instead of maintaining conflicting copies of the same workflow.
 
-Developed by **Westside Union / Nexus**.
+Developed by **Westside Union / Nexus Research**.
 
 ## What it does
 
@@ -46,6 +46,7 @@ before marketplace publication or production deployment.
 
 ```text
 nexus-skill-engineer/
+├── LICENSE
 ├── README.md
 ├── SKILL.md
 ├── agents/
@@ -54,9 +55,11 @@ nexus-skill-engineer/
 │   ├── platforms.md
 │   ├── quality-standard.md
 │   └── evaluations.md
-└── scripts/
-    ├── audit_skill.py
-    └── package_skill.py
+├── scripts/
+│   ├── audit_skill.py
+│   └── package_skill.py
+└── tests/
+    └── test_skill_tools.py
 ```
 
 ## Quick start
@@ -96,9 +99,13 @@ python3 scripts/audit_skill.py /path/to/skill \
   --format json
 ```
 
-The audit checks core frontmatter, naming, directory alignment, reference
-integrity, entry-point length, path portability, and selected
-progressive-disclosure risks.
+The audit checks core frontmatter (including multi-line YAML values and
+duplicate keys), naming, directory alignment, reference integrity and symlink
+boundaries, unlinked references, entry-point length, path portability,
+secret-hygiene checks, and selected progressive-disclosure risks.
+
+Use `--allow-dir-mismatch` when auditing directly inside a differently named
+repository checkout, and `--fail-on-warning` in CI to require zero warnings.
 
 A passing structural audit does not prove that a skill makes good decisions.
 Behavioral evaluation is still required.
@@ -112,11 +119,18 @@ python3 scripts/package_skill.py /path/to/skill \
 
 The packager:
 
-- creates a deterministic ZIP;
+- creates a cross-platform deterministic ZIP using the canonical `name` from `SKILL.md`;
 - assigns a content-derived filename;
 - produces a SHA-256 checksum file;
-- excludes caches and prior distribution folders;
-- preserves earlier versions instead of silently replacing them.
+- excludes caches, `.env` secret files, prior distribution folders, and the output directory;
+- refuses symlinks that resolve outside the skill root;
+- writes atomically and preserves earlier versions instead of silently replacing them.
+
+## Run tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 ## Evaluation standard
 
@@ -146,12 +160,12 @@ See `references/evaluations.md` for the evaluation record format.
 
 ## Verification status
 
-Version: **1.1.1**
+Version: **1.2.0**
 
 Current checks:
 
 - Codex skill validation: passed
-- Nexus portability audit: passed with no warnings
+- Nexus Research portability audit: passed with no warnings
 - OpenClaw discovery: ready, eligible, visible, and user-invocable
 - Content-addressed packaging: passed
 - Package checksum verification: passed
@@ -164,4 +178,4 @@ MIT License
 
 ## Maintainer
 
-**Westside Union / Nexus**
+**Westside Union / Nexus Research**

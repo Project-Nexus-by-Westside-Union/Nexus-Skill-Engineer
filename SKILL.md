@@ -1,15 +1,15 @@
 ---
 name: nexus-skill-engineer
-description: Creates, audits, adapts, and packages Nexus-branded portable Agent Skills for OpenClaw, Hermes Agent, Codex, ChatGPT workspace agents, Claude Code, Grok Build, and Grok Bot. Use when turning a repeated workflow or documentation into a SKILL.md, checking cross-agent compatibility, improving skill discovery and progressive disclosure, building evaluations, or preparing a skill bundle for another platform.
+description: Creates, audits, adapts, and packages Nexus Research-branded portable Agent Skills for OpenClaw, Hermes Agent, Codex, ChatGPT workspace agents, Claude Code, Grok Build, and Grok Bot. Use when turning a repeated workflow or documentation into a SKILL.md, checking cross-agent compatibility, improving skill discovery and progressive disclosure, building evaluations, or preparing a skill bundle for another platform.
 license: MIT
 metadata:
-  author: Westside Union / Nexus
-  version: "1.1.1"
+  author: Westside Union / Nexus Research
+  version: "1.2.0"
 ---
 
 # Nexus Skill Engineer
 
-Nexus Skill Engineer builds one trustworthy portable skill before considering platform-specific plugins. Plugins are distribution and integration containers; the reusable workflow belongs in a standards-compliant skill. Keep **Nexus** visible in the skill name, package name, and user-facing metadata while preserving neutral compatibility with every supported agent platform.
+Nexus Skill Engineer builds one trustworthy portable skill before considering platform-specific plugins. Plugins are distribution and integration containers; the reusable workflow belongs in a standards-compliant skill. Keep **Nexus Research** visible in user-facing metadata and branding (using **Nexus** in short skill or package slugs where brevity helps) while preserving neutral compatibility with every supported agent platform.
 
 ## Select the job
 
